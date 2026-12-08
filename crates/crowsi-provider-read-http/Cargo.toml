@@ -14,6 +14,8 @@ reqwest = { version = "0.12", default-features = false, features = ["blocking", 
 zeroize = "1.8.2"
 
 [dev-dependencies]
+ring = { version = "0.17.14", default-features = false }
+webpki = { package = "rustls-webpki", version = "0.103.16", default-features = false, features = ["ring", "alloc"] }
 tempfile = "3"
 rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
 rustls-pki-types = "1"

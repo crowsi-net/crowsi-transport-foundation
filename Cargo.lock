@@ -135,8 +135,10 @@ version = "0.2.0"
 dependencies = [
  "ed25519-dalek",
  "hex",
+ "ring",
  "rustls",
  "rustls-pki-types",
+ "rustls-webpki",
  "serde",
  "serde_json",
  "sha2",
@@ -157,8 +159,10 @@ version = "0.1.0"
 dependencies = [
  "crowsi-transport-foundation",
  "reqwest",
+ "ring",
  "rustls",
  "rustls-pki-types",
+ "rustls-webpki",
  "tempfile",
  "zeroize",
 ]
@@ -922,9 +926,9 @@ dependencies = [
 
 [[package]]
 name = "rustls"
-version = "0.23.47"
+version = "0.23.48"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "4ac0e747c10d93d873fd4c50b26ef47ad92d1bfb48f6922003bb514070f6e88c"
+checksum = "86c8de8f13bac4bb046743409c751e2343621c0293a805c143ede57c5c95c3f8"
 dependencies = [
  "aws-lc-rs",
  "once_cell",

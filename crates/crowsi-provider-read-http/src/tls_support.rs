@@ -6,6 +6,11 @@ use std::{
     sync::Arc,
     thread,
 };
+// Reuse the repository-owned Ring fixture policy even when Cargo unifies both
+// providers. This module is compiled only for this unpublished crate's tests.
+#[path = "../../crowsi-authority-transport/src/tls/legacy.rs"]
+mod legacy;
+
 pub struct Server {
     pub origin: String,
     pub ca: Vec<u8>,
@@ -20,7 +25,7 @@ impl Server {
         let directory = pki.directory;
         // The workspace may compile both Rustls providers when authority TLS enables PQ.
         // This fixture intentionally keeps the original classical trust behavior.
-        let provider = Arc::new(rustls::crypto::ring::default_provider());
+        let provider = Arc::new(legacy::build());
         let config = ServerConfig::builder_with_provider(provider)
             .with_safe_default_protocol_versions()
             .unwrap()

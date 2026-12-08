@@ -1,3 +1,8 @@
 crowsi-authority-transport
 Copyright 2026 HAT Inc.
 Licensed under the Apache License, Version 2.0; see LICENSE.
+
+The legacy TLS preference and signature-verification policy tables are adapted
+from rustls 0.23.47 (Copyright 2016 Joseph Birr-Pixton and the rustls contributors),
+used under the Apache License, Version 2.0; see LICENSE.
+Source: https://github.com/rustls/rustls/blob/v/0.23.47/rustls/src/crypto/ring/mod.rs
