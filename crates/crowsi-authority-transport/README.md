@@ -65,3 +65,12 @@ signatures are unchanged; this does not provide post-quantum authentication.
 Enable the feature in a tested build and configure both endpoints at once. Do
 not activate it in a deployment until its target platforms and network path have
 been tested. Package-local CI does not establish deployment readiness.
+
+### Legacy provider policy
+
+The legacy profile uses Ring and the established TLS 1.2/1.3 cipher, group and
+signature preferences. Its existing P-256/SHA-384 and P-384/SHA-256 verification
+pairs remain for certificate-chain and TLS 1.2 interoperability only; no new
+signature algorithms are allowed. An application-installed Rustls process
+provider still takes precedence for the legacy profile. The deliberate hybrid
+profile never installs or consults that process default.

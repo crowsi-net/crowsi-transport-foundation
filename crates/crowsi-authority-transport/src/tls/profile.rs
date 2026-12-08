@@ -3,6 +3,12 @@ use std::sync::{Arc, Once};
 
 use crate::TransportError;
 
+#[path = "legacy.rs"]
+mod legacy;
+#[cfg(test)]
+#[path = "legacy_tests.rs"]
+mod legacy_tests;
+
 /// Explicit per-endpoint TLS key agreement policy. Does not change certificate
 /// or envelope signature algorithms.
 #[derive(Clone, Copy, Debug, Default, Eq, PartialEq)]
@@ -31,7 +37,7 @@ pub(super) fn provider(profile: TlsProfile) -> Result<Arc<CryptoProvider>, Trans
     match profile {
         TlsProfile::LegacyCompatible => {
             LEGACY_PROVIDER.call_once(|| {
-                let _ = rustls::crypto::ring::default_provider().install_default();
+                let _ = legacy::build().install_default();
             });
             CryptoProvider::get_default()
                 .map(Arc::clone)
