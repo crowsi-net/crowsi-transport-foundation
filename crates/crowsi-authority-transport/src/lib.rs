@@ -24,3 +24,4 @@ pub use service_locator::{
     SERVICE_LOCATOR_SCHEMA, ServiceLocatorV1, VerifiedServiceLocator,
     service_locator_signing_bytes, verify_service_locator_at,
 };
+pub use tls::TlsProfile;

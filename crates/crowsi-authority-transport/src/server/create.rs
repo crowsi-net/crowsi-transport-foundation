@@ -2,7 +2,7 @@ use super::{
     AuthorityBackend, AuthorityServer, Clock, PeerStatusGuard, ReplayGuard, ServerCredential,
     peer_config, peer_gate,
 };
-use crate::{PeerBinding, TransportError, validation};
+use crate::{PeerBinding, TlsProfile, TransportError, validation};
 use std::{sync::Arc, time::Duration};
 
 impl<B: AuthorityBackend, R: ReplayGuard> AuthorityServer<B, R> {
@@ -22,6 +22,37 @@ impl<B: AuthorityBackend, R: ReplayGuard> AuthorityServer<B, R> {
         timeout: Duration,
         clock: impl Clock + 'static,
     ) -> Result<Self, TransportError> {
+        Self::new_with_peer_status_and_tls_profile(
+            audience,
+            authority_epoch,
+            credential,
+            peers,
+            peer_status,
+            backend,
+            replay,
+            timeout,
+            clock,
+            TlsProfile::default(),
+        )
+    }
+
+    /// Creates a guarded server with an explicit TLS key-agreement policy.
+    ///
+    /// # Errors
+    /// Rejects invalid bounds, peers, credentials, or unsupported TLS policy.
+    #[allow(clippy::too_many_arguments)]
+    pub fn new_with_peer_status_and_tls_profile(
+        audience: impl Into<String>,
+        authority_epoch: u64,
+        credential: ServerCredential,
+        peers: Vec<(PeerBinding, Vec<u8>)>,
+        peer_status: impl PeerStatusGuard + 'static,
+        backend: B,
+        replay: R,
+        timeout: Duration,
+        clock: impl Clock + 'static,
+        tls_profile: TlsProfile,
+    ) -> Result<Self, TransportError> {
         let audience = audience.into();
         if authority_epoch == 0
             || peers.is_empty()
@@ -36,6 +67,7 @@ impl<B: AuthorityBackend, R: ReplayGuard> AuthorityServer<B, R> {
             &credential.certificate_der,
             &credential.private_key_der,
             &credential.client_trust_anchors_der,
+            tls_profile,
         )?;
         Ok(Self {
             audience,
@@ -45,6 +77,7 @@ impl<B: AuthorityBackend, R: ReplayGuard> AuthorityServer<B, R> {
             replay,
             credential,
             tls,
+            tls_profile,
             timeout,
             clock: Arc::new(clock),
             peer_gate: peer_gate::PeerGate::new(),

@@ -51,3 +51,17 @@ exposes Dalek 3 keys. This public Rust type boundary requires a 0.2.0 release,
 not an overwritten or misleading 0.1.x security patch. Managed consumers adopt
 the current key type directly. The signed wire format and peer authorization
 remain unchanged; no legacy decoder or key-conversion fallback is added.
+
+## Opt-in hybrid TLS key agreement
+
+The `post-quantum-tls` Cargo feature makes the explicit `TlsProfile::HybridRequired`
+policy available. Passing it to both endpoint constructors requires TLS 1.3 with
+`X25519MLKEM768` ([RFC 10024](https://www.rfc-editor.org/rfc/rfc10024.html)).
+Mixed hybrid-required and legacy-only endpoints fail to connect; there is no
+classical fallback under this policy. Existing constructors continue to select
+the legacy TLS policy. Certificate authentication, peer pins and envelope
+signatures are unchanged; this does not provide post-quantum authentication.
+
+Enable the feature in a tested build and configure both endpoints at once. Do
+not activate it in a deployment until its target platforms and network path have
+been tested. Package-local CI does not establish deployment readiness.

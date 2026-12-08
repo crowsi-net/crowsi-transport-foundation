@@ -18,7 +18,12 @@ impl Server {
         let cert = pki.cert;
         let key = pki.key;
         let directory = pki.directory;
-        let config = ServerConfig::builder()
+        // The workspace may compile both Rustls providers when authority TLS enables PQ.
+        // This fixture intentionally keeps the original classical trust behavior.
+        let provider = Arc::new(rustls::crypto::ring::default_provider());
+        let config = ServerConfig::builder_with_provider(provider)
+            .with_safe_default_protocol_versions()
+            .unwrap()
             .with_no_client_auth()
             .with_single_cert(vec![cert], key)
             .unwrap();

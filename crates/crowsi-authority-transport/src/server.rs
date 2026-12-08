@@ -64,6 +64,7 @@ pub struct AuthorityServer<B: AuthorityBackend, R: ReplayGuard> {
     replay: R,
     credential: ServerCredential,
     tls: Arc<rustls::ServerConfig>,
+    tls_profile: crate::TlsProfile,
     timeout: Duration,
     clock: Arc<dyn Clock>,
     peer_gate: peer_gate::PeerGate,

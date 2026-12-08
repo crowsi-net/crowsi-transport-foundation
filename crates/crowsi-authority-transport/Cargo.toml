@@ -15,6 +15,9 @@ license = "Apache-2.0"
 repository = "https://github.com/crowsi-net/crowsi-transport-foundation"
 
 
+[features]
+post-quantum-tls = ["rustls/aws_lc_rs"]
+
 [dependencies]
 ed25519-dalek = { version = "=3.0.0", features = ["zeroize"] }
 hex = "=0.4.3"
