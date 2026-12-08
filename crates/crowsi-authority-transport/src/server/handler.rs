@@ -14,6 +14,11 @@ impl<B: AuthorityBackend, R: ReplayGuard> AuthorityServer<B, R> {
             .map_err(|_| TransportError::Unavailable)?;
         let mut tcp = tcp;
         deadline::handshake(&mut connection, &mut tcp, self.timeout)?;
+        self.tls_profile.verify_group(
+            connection
+                .negotiated_key_exchange_group()
+                .map(rustls::crypto::SupportedKxGroup::name),
+        )?;
         let certificate = connection
             .peer_certificates()
             .and_then(|items| items.first())

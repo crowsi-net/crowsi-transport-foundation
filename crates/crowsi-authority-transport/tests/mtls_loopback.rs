@@ -9,3 +9,5 @@ mod peer_status_dynamic;
 mod peer_status_failure;
 mod peer_status_order;
 mod support;
+#[cfg(feature = "post-quantum-tls")]
+mod tls_hybrid_profile;

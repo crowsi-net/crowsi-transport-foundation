@@ -46,6 +46,11 @@ impl AuthorityClient {
                 .complete_io(&mut tcp)
                 .map_err(|_| TransportError::Peer)?;
         }
+        self.tls_profile.verify_group(
+            connection
+                .negotiated_key_exchange_group()
+                .map(rustls::crypto::SupportedKxGroup::name),
+        )?;
         let leaf = connection
             .peer_certificates()
             .and_then(|items| items.first())
