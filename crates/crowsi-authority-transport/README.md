@@ -33,11 +33,12 @@ This component is maintained in [crowsi-net/crowsi-transport-foundation](https:/
 
 ## TLS dependency security
 
-The 0.2.0 source candidate requires rustls 0.23.46 for RUSTSEC-2026-0346,
-0347, 0348 and 0349. The opaque envelope, pinned identity, TLS peer checks and
-capability boundaries are unchanged. This source update does not mean the new
-crate is published. Registry rollout and consumer provenance are tracked in
-coela-oss/coela-release#123; never re-publish the immutable 0.1.0 archive.
+The published 0.2.0 release set the rustls minimum to 0.23.46 for
+RUSTSEC-2026-0346, 0347, 0348 and 0349. Published archives are immutable.
+The 0.2.1 source adds optional hybrid key agreement; it does not change
+the signed envelope, pinned identity, certificate checks, or authorization.
+Check crates.io for distribution availability and the owner repository for
+consumer acceptance evidence.
 
 Compatible serde_json/zeroize patch/minor releases are allowed by the library
 requirements; the owner lock retains the verified current resolution. Consumers
